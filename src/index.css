@@ -1,0 +1,60 @@
+
+@import "tailwindcss";
+
+/* =================================
+   THEME VARIABLES
+================================= */
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--bg-card);
+}
+
+/* =================================
+   LIGHT MODE
+================================= */
+
+:root {
+  --background: #FDF8F0;
+  --foreground: #351322;
+  --bg-card: #FFFFFF;
+
+  --accent: #B01041;
+  --secondary-text: #65243C;
+
+  --hero-gradient: linear-gradient(
+    90deg,
+    #FDF1CB 0%,
+    #B01041 100%
+  );
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+.dark {
+  --background: #21151B;
+  --foreground: #FDF1CB;
+  --bg-card: #302029;
+
+  --accent: #D65A7C;
+  --secondary-text: #E8C8D1;
+
+  --hero-gradient: linear-gradient(
+    90deg,
+    #593044 0%,
+    #B01041 100%
+  );
+}
+
+/* =================================
+   GLOBAL BODY STYLES
+================================= */
+
+body {
+  @apply bg-background text-foreground transition-colors duration-300;
+  font-family: "Geist Sans", sans-serif;
+  margin: 0;
+}

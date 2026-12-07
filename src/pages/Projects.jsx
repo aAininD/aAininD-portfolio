@@ -130,7 +130,7 @@ const projects = [
         caption: "Map Integration",
       },
       {
-        src: "/project-imgs/coride-admin.png",
+        src: "/project-imgs/coride-admin.PNG",
         alt: "CoRide administrative dashboard",
         caption: "Admin Dashboard",
       },
@@ -380,7 +380,7 @@ function CoRideImages() {
       {/* Desktop admin dashboard */}
       <div className="mx-auto w-full max-w-2xl rounded-2xl border border-white/20 bg-white/10 p-2 shadow-lg">
         <img
-          src="/project-imgs/coride-admin.png"
+          src="/project-imgs/coride-admin.PNG"
           alt="CoRide administrative dashboard"
           loading="lazy"
           className="w-full h-auto object-contain rounded-xl"

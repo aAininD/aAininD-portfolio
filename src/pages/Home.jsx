@@ -17,7 +17,7 @@ const Home = () => {
         <main className="bg-gradient-to-br from-[#F3EBC3] via-[#F8E8D0] to-[#E0457B]/20">
             <Hero />
             {/* <Projects /> */}
-            <Stats />
+            {/* <Stats /> */}
             <Services />
             {/* <Reviews /> */}
             {/* <Faqs /> */}

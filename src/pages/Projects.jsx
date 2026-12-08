@@ -7,15 +7,38 @@ const projects = [
     number: "01",
     title: "Oracle Database Administration",
     category: "INTERNSHIP EXPERIENCE",
-    organisation: "Catalyst Commerce Systems",
+    organisation: "Catalyst Commerce Systems Sdn. Bhd.",
     period: "September – December 2025",
     description:
       "During my internship in the Database Administration department, I gained hands-on exposure to Oracle database administration, maintenance and monitoring. I worked with database environments and learned procedures involved in keeping databases reliable and properly maintained.",
     responsibilities: [
-      "Oracle Database installation and configuration",
-      "Database patching and maintenance",
-      "Database monitoring",
-      "User, role and privilege management",
+      {
+        title: "Database Installation & Configuration",
+        details: [
+          "Oracle Database 19c installation and configuration",
+          "Database creation using Database Configuration Assistant (DBCA)",
+        ],
+      },
+      {
+        title: "Database Administration & Management",
+        details: [
+          "Created and managed database users, roles and privileges",
+          "Managed tablespaces and datafiles",
+        ],
+      },
+      {
+        title: "Database Patching & Maintenance",
+        details: [
+          "Performed database patching using OPatch",
+        ],
+      },
+      {
+        title: "Database Monitoring",
+        details: [
+          "Monitored database health",
+          "Reviewed database logs and monitored database activities",
+        ],
+      },
     ],
     tools: ["Oracle Database", "SQL", "Linux", "RMAN", "OPatch", "SQL Developer"],
     images: [
@@ -96,7 +119,7 @@ const projects = [
     organisation: "Carpooling Mobile Application",
     period: "University Project",
     description:
-      "CoRide is a carpooling platform developed to help commuters in Machang, Kelantan, find and share rides. The project combines an Android mobile application with an administrative web dashboard to support ride publishing, ride requests and ride management.",
+      "CoRide is a carpooling platform developed to help commuters of UiTM Machang, Kelantan find and share rides. The project combines an Android mobile application with an administrative web dashboard to support ride publishing, ride requests and ride management.",
     responsibilities: [
       "Planned project and analysed requirements",
       "Designed application workflows and user interfaces",
@@ -189,22 +212,42 @@ function ProjectImages({ images, dark = false }) {
 }
 
 
+
 function Responsibilities({ items, dark = false }) {
   return (
     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-      {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-sm leading-relaxed">
+      {items.map((item, index) => (
+        <li
+          key={typeof item === "string" ? item : item.title}
+          className="flex items-start gap-3 text-base leading-7"
+        >
           <span className={dark ? "text-[#F4E784]" : "text-[#F24389]"}>
             ↗
           </span>
-          <span className={dark ? "text-white/75" : "text-[#35233F]/75"}>
-            {item}
-          </span>
+
+          <div className={dark ? "text-white/75" : "text-[#35233F]/75"}>
+            {typeof item === "string" ? (
+              item
+            ) : (
+              <>
+                <p className="font-semibold text-base mb-2">
+                  {item.title}
+                </p>
+
+                <ul className="ml-4 list-disc space-y-1">
+                  {item.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
         </li>
       ))}
     </ul>
   );
 }
+
 
 // 01 - Oracle DBA
 function OracleProject({ project }) {
@@ -240,6 +283,15 @@ function OracleProject({ project }) {
           </p>
         </div>
 
+        {/* Areas of experience */}
+        <div className="mt-10 rounded-3xl bg-white/75 p-6 md:p-8">
+          <h3 className="mb-6 text-lg font-semibold text-[#A91834]">
+            Areas of Experience
+          </h3>
+
+          <Responsibilities items={project.responsibilities} />
+        </div>
+
         {/* Project screenshots */}
         <div className="mt-10">
           <h3 className="mb-5 text-xs tracking-widest text-white/90">
@@ -247,15 +299,6 @@ function OracleProject({ project }) {
           </h3>
 
           <ProjectImages images={project.images} dark featured />
-        </div>
-
-        {/* Areas of experience */}
-        <div className="mt-10 border-t border-white/20 pt-8">
-          <h3 className="mb-5 text-lg font-semibold text-white">
-            Areas of Experience
-          </h3>
-
-          <Responsibilities items={project.responsibilities} dark />
         </div>
 
         {/* Technologies and tools */}
@@ -307,7 +350,7 @@ function ErpProject({ project }) {
 
         <div className="mt-10 rounded-3xl bg-white/75 p-6 md:p-8">
           <p className="mb-6 text-xs tracking-widest text-[#7A1730]">
-            MY CONTRIBUTIONS
+            TASKS
           </p>
           <Responsibilities items={project.responsibilities} />
         </div>
@@ -435,30 +478,32 @@ function CoRideProject({ project }) {
         <p className="mt-7 max-w-3xl text-sm md:text-base leading-relaxed text-white/90">
           {project.description}
         </p>
+        
+        {/* Tasks */}
+        <div className="mt-10 rounded-3xl bg-white/75 p-6 md:p-8">
+          <h3 className="mb-5 text-lg font-semibold text-[#7A1730]">
+            Tasks
+          </h3>
+
+          <div className="text-[#40202B] [&_*]:!text-[#40202B]">
+            <Responsibilities items={project.responsibilities} />
+          </div>
+        </div>
+
+        {/* Technologies Used */}
+        <div className="mt-10">
+          <h3 className="mb-5 text-lg font-semibold text-white">
+            Technologies Used
+          </h3>
+
+          <ToolList tools={project.tools} />
+        </div>
 
         <div className="mt-10">
           <p className="mb-5 text-xs tracking-widest text-white/90">
             APPLICATION SHOWCASE
           </p>
           <CoRideImages />
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div>
-            <h3 className="mb-5 text-lg font-semibold text-white">
-              My Contributions
-            </h3>
-            <div className="text-white [&_*]:!text-white">
-              <Responsibilities items={project.responsibilities} />
-            </div>
-          </div>
-
-          <div>
-            <h3 className="mb-5 text-lg font-semibold text-white">
-              Technologies Used
-            </h3>
-            <ToolList tools={project.tools} />
-          </div>
         </div>
       </div>
     </section>

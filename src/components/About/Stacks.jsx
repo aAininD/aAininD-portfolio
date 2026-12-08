@@ -26,6 +26,10 @@ const skillGroups = [
       "Experience developing application features and working with backend services and database integration.",
     skills: [
       "Java",
+      "Javascript",
+      "HTML",
+      "CSS",
+      "Python",
       "Firebase",
     ],
   },
@@ -39,9 +43,9 @@ const skillGroups = [
       "Requirements Gathering",
       "Workflow Diagrams",
       "Use Case Diagrams",
+      "UI / UX Design",
       "Entity Relationship Diagrams (ERD)",
       "User Acceptance Testing (UAT)",
-      "Manual Testing",
     ],
   },
 ];
